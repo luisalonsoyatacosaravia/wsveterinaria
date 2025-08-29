@@ -18,9 +18,7 @@ const handDbError = (res, error) => {
 // GET - Listar todas las mascotas
 app.get('/mascotas', async (req, res) => {
   try {
-    const [rows] = await pool.query(
-      'SELECT id, nombre, tipo, raza, color, peso, genero FROM Mascota'
-    );
+    const [rows] = await pool.query('SELECT * FROM mascotas');
     res.status(200).json(rows);
   } catch (error) {
     handDbError(res, error);
@@ -41,7 +39,7 @@ app.post('/mascotas', async (req, res) => {
 
   try {
     const [result] = await pool.query(
-      "INSERT INTO Mascota (nombre, tipo, raza, color, peso, genero) VALUES (?,?,?,?,?,?)",
+      "INSERT INTO mascotas (nombre, tipo, raza, color, peso, genero) VALUES (?,?,?,?,?,?)",
       [nombre, tipo, raza, color, peso, genero]
     );
 
@@ -66,7 +64,7 @@ app.put('/mascotas/:id', async (req, res) => {
 
   try {
     const [result] = await pool.query(
-      "UPDATE Mascota SET nombre = ?, tipo = ?, raza = ?, color = ?, peso = ?, genero = ? WHERE id = ?",
+      "UPDATE mascotas SET nombre = ?, tipo = ?, raza = ?, color = ?, peso = ?, genero = ? WHERE id = ?",
       [nombre, tipo, raza, color, peso, genero, id]
     );
 
@@ -85,7 +83,7 @@ app.delete('/mascotas/:id', async (req, res) => {
   const { id } = req.params;
 
   try {
-    const [result] = await pool.query("DELETE FROM Mascota WHERE id = ?", [id]);
+    const [result] = await pool.query("DELETE FROM mascotas WHERE id = ?", [id]);
 
     if (result.affectedRows === 0) {
       return res.status(404).json({ message: "Mascota no encontrada para eliminar" });
